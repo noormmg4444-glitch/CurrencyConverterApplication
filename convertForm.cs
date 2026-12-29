@@ -22,10 +22,26 @@ namespace CurrencyConverterApplication
 
         }
 
-        private void txtAmount_TextChanged(object sender, EventArgs e)
+        
+        
+           private void txtAmount_TextChanged(object sender, EventArgs e)
         {
+            decimal amount;
 
+            if (decimal.TryParse(txtAmount.Text, out amount)
+                && amount > 0
+                && cmbFrom.SelectedItem != null
+                && cmbTo.SelectedItem != null)
+            {
+                btnCalculate_Click(sender, EventArgs.Empty);
+            }
+            else
+            {
+                txtResult.Clear();
+                lblExchangeRate.Text = "سعر الصرف: --";
+            }
         }
+        
 
         private void convertForm_Load(object sender, EventArgs e)
         {
@@ -125,8 +141,17 @@ if (cmbFrom.SelectedItem == null || cmbTo.SelectedItem == null)
             cmbFrom.SelectedIndex = toIndex;
             cmbTo.SelectedIndex = fromIndex;
 
-            txtResult.Clear();
-            lblExchangeRate.Text = "سعر الصرف: --";
+            decimal amount;
+
+            if (decimal.TryParse(txtAmount.Text, out amount) && amount > 0)
+            {
+                btnCalculate_Click(sender, EventArgs.Empty);
+            }
+            else
+            {
+                txtResult.Clear();
+                lblExchangeRate.Text = "سعر الصرف: --";
+            }
 
         }
 
