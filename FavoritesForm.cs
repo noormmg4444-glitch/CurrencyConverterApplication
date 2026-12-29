@@ -15,6 +15,7 @@ namespace CurrencyConverterApplication
         public FavoritesForm()
         {
             InitializeComponent();
+            dgvFavorites.CellDoubleClick += dgvFavorites_CellContentClick;
         }
 
         private void FavoritesForm_Load(object sender, EventArgs e)
@@ -93,6 +94,21 @@ namespace CurrencyConverterApplication
 
             form.Show();
             form.SetFavoritePair(fromCurrency, toCurrency);
+        }
+
+        private void dgvFavorites_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            dgvFavorites.CurrentCell =
+                dgvFavorites.Rows[e.RowIndex].Cells[0];
+
+            dgvFavorites.Rows[e.RowIndex].Selected = true;
+
+            btnUserFavorite.PerformClick();
         }
     }
 }

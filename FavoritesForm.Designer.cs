@@ -63,6 +63,7 @@
             this.dgvFavorites.RowTemplate.Height = 26;
             this.dgvFavorites.Size = new System.Drawing.Size(749, 287);
             this.dgvFavorites.TabIndex = 1;
+            this.dgvFavorites.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvFavorites_CellContentClick);
             // 
             // colFrom
             // 
