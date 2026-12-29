@@ -29,7 +29,7 @@ namespace CurrencyConverterApplication
             decimal amount;
 
             if (decimal.TryParse(txtAmount.Text, out amount)
-                && amount > 0
+                && amount >= 0
                 && cmbFrom.SelectedItem != null
                 && cmbTo.SelectedItem != null)
             {
@@ -79,7 +79,7 @@ namespace CurrencyConverterApplication
         {
             decimal amount;
 
-if (!decimal.TryParse(txtAmount.Text, out amount) || amount <= 0)
+if (!decimal.TryParse(txtAmount.Text, out amount) || amount < 0)
 {
     MessageBox.Show("يرجى إدخال مبلغ صحيح أكبر من صفر");
     txtAmount.Focus();
